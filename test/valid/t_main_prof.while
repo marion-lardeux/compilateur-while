@@ -1,0 +1,11 @@
+function main :
+read Entree
+%
+	Acc := nil;
+	while Acc do
+    	Dernier := (hd Acc);
+    	Acc := (tl Acc)
+	od;
+	Res := (appels Entree Dernier)
+%
+write Res, Dernier

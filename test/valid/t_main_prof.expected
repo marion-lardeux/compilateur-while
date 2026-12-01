@@ -1,0 +1,1 @@
+(PROGRAM (FUNC main (PARAMS Entree) (BLOCK (AFFECT (VARS Acc) (EXPRS nil)) (WHILE_CMD Acc (BLOCK (AFFECT (VARS Dernier) (EXPRS (HD_EXPR Acc))) (AFFECT (VARS Acc) (EXPRS (TL_EXPR Acc))))) (AFFECT (VARS Res) (EXPRS (CALL appels Entree Dernier)))) (RETURNS Res Dernier)))

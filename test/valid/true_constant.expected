@@ -1,0 +1,1 @@
+(PROGRAM (FUNC true PARAMS (BLOCK (AFFECT (VARS Result) (EXPRS (CONS_EXPR nil nil)))) (RETURNS Result)))

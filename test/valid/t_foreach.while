@@ -1,0 +1,6 @@
+function fe:
+read L
+%
+foreach E in L do R := (cons E R) od
+%
+write R

@@ -1,0 +1,8 @@
+// c1
+function c:
+read X /* inline */
+%
+Y := X // fin
+%
+write Y
+// dernier

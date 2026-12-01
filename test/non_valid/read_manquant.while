@@ -1,0 +1,5 @@
+function a:
+%
+Y := nil
+%
+write Y

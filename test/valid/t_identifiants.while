@@ -1,0 +1,6 @@
+function ok?:
+read X1, Y!
+%
+R? := Y!
+%
+write R?

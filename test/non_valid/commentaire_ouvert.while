@@ -1,0 +1,6 @@
+function a:
+read X
+%
+Y := X /* jamais ferme
+%
+write Y

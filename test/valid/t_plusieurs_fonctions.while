@@ -1,0 +1,12 @@
+function a:
+read
+%
+R := nil
+%
+write R
+function b:
+read X
+%
+R := X
+%
+write R

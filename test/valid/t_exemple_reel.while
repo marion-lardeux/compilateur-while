@@ -1,0 +1,72 @@
+// ===== Fonctions sans parametre =====
+function zero :
+read
+%
+R := nil
+%
+write R
+
+function vrai? :
+read
+%
+R := (cons nil nil)
+%
+write R
+
+/* ===== Fonctions classiques
+   avec commentaire sur plusieurs lignes ===== */
+function not :
+read Op1
+%
+if Op1 then R := (zero) else R := (vrai?) fi
+%
+write R
+
+function add :
+read A, B
+%
+R := A;
+for B do R := (cons nil R) od
+%
+write R
+
+function swap! :
+read X, Y
+%
+X, Y := Y, X  // affectation simultanee
+%
+write X, Y
+
+function dernier :
+read L
+%
+Res := nil;
+foreach E in L do
+    if E =? nil then nop else Res := E fi
+od
+%
+write Res
+
+function main :
+read Entree, Liste
+%
+Acc, Cpt := nil, (zero);
+while Liste do
+    T := (hd Liste);
+    if T =? ceci then
+        for (add Cpt (cons nil nil)) do
+            Acc := (cons (tl Liste) (list T nil (hd Acc)))
+        od
+    else
+        if (not T) then
+            P, Q := (swap! T Acc)
+        else
+            nop
+        fi
+    fi;
+    Liste := (tl Liste)
+od;
+D := (dernier Liste);
+Z := (add (add (zero) Cpt) (dernier (cons a b c)))
+%
+write Z, D, Acc

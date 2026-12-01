@@ -1,0 +1,6 @@
+function w:
+read X
+%
+while X do X := (tl X) od
+%
+write X

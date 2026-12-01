@@ -1,0 +1,6 @@
+function e:
+read X, Y
+%
+R := X =? Y
+%
+write R

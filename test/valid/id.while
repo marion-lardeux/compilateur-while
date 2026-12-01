@@ -1,0 +1,6 @@
+function id:
+read X
+%
+Y := X
+%
+write Y

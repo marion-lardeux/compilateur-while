@@ -1,0 +1,1 @@
+(PROGRAM (FUNC and (PARAMS Op1 Op2) (BLOCK (IF_CMD (CALL not Op1) (BLOCK (AFFECT (VARS Result) (EXPRS (CALL false)))) (BLOCK (IF_CMD (CALL not Op2) (BLOCK (AFFECT (VARS Result) (EXPRS (CALL false)))) (BLOCK (AFFECT (VARS Result) (EXPRS (CALL true)))))))) (RETURNS Result)))

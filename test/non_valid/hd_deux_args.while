@@ -1,0 +1,6 @@
+function a:
+read X
+%
+Y := (hd X X)
+%
+write Y

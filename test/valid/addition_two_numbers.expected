@@ -1,0 +1,1 @@
+(PROGRAM (FUNC add (PARAMS Op1 Op2) (BLOCK (AFFECT (VARS Result) (EXPRS Op1)) (FOR_CMD Op2 (BLOCK (AFFECT (VARS Result) (EXPRS (CONS_EXPR nil Result)))))) (RETURNS Result)))

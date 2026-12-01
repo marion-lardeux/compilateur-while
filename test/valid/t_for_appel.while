@@ -1,0 +1,6 @@
+function fo:
+read X
+%
+for (f X) do nop od
+%
+write X

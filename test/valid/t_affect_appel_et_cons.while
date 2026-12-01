@@ -1,0 +1,6 @@
+function f :
+read X
+%
+A, B := (g X), (cons X X)
+%
+write A, B

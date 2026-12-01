@@ -1,0 +1,6 @@
+function a:
+read X
+%
+if X then Y := X
+%
+write Y

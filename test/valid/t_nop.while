@@ -1,0 +1,6 @@
+function n:
+read
+%
+nop
+%
+write R

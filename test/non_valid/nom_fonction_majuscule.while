@@ -1,0 +1,6 @@
+function Foo:
+read X
+%
+Y := X
+%
+write Y

@@ -1,0 +1,6 @@
+function a:
+read x
+%
+Y := nil
+%
+write Y

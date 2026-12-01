@@ -1,0 +1,6 @@
+function f :
+read X
+%
+Y := (cons (hd X) (tl X)) // fin sans newline
+%
+write Y

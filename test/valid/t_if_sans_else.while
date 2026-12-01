@@ -1,0 +1,6 @@
+function f:
+read X
+%
+if X then Y := nil fi
+%
+write Y

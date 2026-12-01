@@ -1,0 +1,1 @@
+(PROGRAM (FUNC mul (PARAMS Op1 Op2) (BLOCK (FOR_CMD Op1 (BLOCK (AFFECT (VARS Result) (EXPRS (CALL add Result Op2)))))) (RETURNS Result)))

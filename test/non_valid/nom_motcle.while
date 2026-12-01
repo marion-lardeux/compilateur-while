@@ -1,0 +1,6 @@
+function list :
+read X
+%
+Y := X
+%
+write Y

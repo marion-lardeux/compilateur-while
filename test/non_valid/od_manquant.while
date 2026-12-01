@@ -1,0 +1,6 @@
+function a:
+read X
+%
+while X do Y := X
+%
+write Y

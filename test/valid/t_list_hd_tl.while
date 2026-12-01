@@ -1,0 +1,7 @@
+function l:
+read X, Y
+%
+R := (list X (hd (tl Y)) nil);
+S := (list)
+%
+write R, S

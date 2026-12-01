@@ -1,0 +1,6 @@
+function g:
+read X
+%
+if X then nop else Y := X fi
+%
+write Y
