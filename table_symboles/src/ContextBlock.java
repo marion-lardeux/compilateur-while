@@ -1,13 +1,25 @@
 package src;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 
 public class ContextBlock {
-    HashMap<String, Object> table = new HashMap<>();
-    ContextBlock parentContext;
+    private HashMap<String, Object> table = new HashMap<>();
+    private ContextBlock parent;
+    private ArrayList<ContextBlock> enfants = new ArrayList<>(); 
+    Boolean firstElement;
 
-    public ContextBlock(ContextBlock parent) {
-        parentContext = parent;
+    public ContextBlock(ContextBlock p) {
+        parent = p;
+        p.addBlock(this);
+        firstElement = false;
+    }
+    public ContextBlock(){
+        firstElement = true;
+    }
+    public void addBlock(ContextBlock fils){
+        this.enfants.add(fils);
+
     }
 
     public void put(String key, Object value) {
@@ -16,6 +28,13 @@ public class ContextBlock {
 
     public <T> T get(String key, Class<T> type) {
         return type.cast(table.get(key));
+    }
+    
+    public ContextBlock getParent(){
+        return parent;
+    }
+    public ArrayList<ContextBlock> getEnfants(){
+        return enfants;
     }
 
     // Utilisation
