@@ -1,0 +1,46 @@
+// add : addition d'entiers (n = liste de n fois nil), boucle for
+function add :
+read A, B
+%
+R := A;
+for B do R := (cons nil R) od
+%
+write R
+
+// somme : additionne tous les entiers d'une liste, boucle foreach
+function somme :
+read L
+%
+foreach E in L do T := (add T E) od
+%
+write T
+
+// repete : une liste qui contient N fois la valeur X, boucle for
+function repete :
+read X, N
+%
+for N do R := (cons X R) od
+%
+write R
+
+// separe : renvoie deux valeurs, la tete et le reste de la liste
+function separe :
+read L
+%
+H, Q := (hd L), (tl L)
+%
+write H, Q
+
+function main :
+read Liste, Nb
+%
+S := (somme Liste);
+Premier, Reste := (separe Liste);
+Copies := (repete Premier Nb);
+if (hd Liste) =? (hd (tl Liste)) then
+    Debut := doublon
+else
+    Debut := distinct
+fi
+%
+write S, Premier, Reste, Copies, Debut
