@@ -31,16 +31,34 @@ H, Q := (hd L), (tl L)
 %
 write H, Q
 
+// dernier : parcourt la liste avec un while jusqu'a son dernier element
+function dernier :
+read L
+%
+R := nil;
+while L do
+    R := (hd L);
+    L := (tl L)
+od
+%
+write R
+
 function main :
 read Liste, Nb
 %
 S := (somme Liste);
 Premier, Reste := (separe Liste);
+Fin := (dernier Liste);
 Copies := (repete Premier Nb);
+if Liste =? nil then
+    nop    // liste vide : rien a faire
+else
+    Bornes := (list Premier Fin)
+fi;
 if (hd Liste) =? (hd (tl Liste)) then
     Debut := doublon
 else
     Debut := distinct
 fi
 %
-write S, Premier, Reste, Copies, Debut
+write S, Premier, Reste, Fin, Bornes, Copies, Debut
