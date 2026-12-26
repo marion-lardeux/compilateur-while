@@ -13,6 +13,11 @@ tokens {
 	FNAME;
 }
 
+// Package Java du lexer et du parser generes (necessaire pour pouvoir les importer
+// depuis les autres packages, par exemple fr.TLCproject.table_symboles)
+@header { package fr.TLCproject.parser; }
+@lexer::header { package fr.TLCproject.parser; }
+
 // Règles syntaxiques
 start 	: function+ EOF -> ^(PROGRAM function+)
 ;
