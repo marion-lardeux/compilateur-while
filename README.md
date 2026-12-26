@@ -3,9 +3,6 @@
 ## Commandes
     mvn test                 # génère le parser, compile, lance tous les tests
     mvn package              # idem + fabrique le jar exécutable
-    java -jar target/compilateur-while-1.0-SNAPSHOT-jar-with-dependencies.jar prog.while
-    java -jar target/compilateur-while-1.0-SNAPSHOT-jar-with-dependencies.jar prog.while --types
-    java -jar target/compilateur-while-1.0-SNAPSHOT-jar-with-dependencies.jar prog.while --dot
 
 ## Organisation
     pom.xml
