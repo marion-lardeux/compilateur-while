@@ -12,6 +12,7 @@ import org.antlr.runtime.tree.Tree;
 
 import fr.TLCproject.parser.grammar_whileLexer;
 import fr.TLCproject.parser.grammar_whileParser;
+import fr.TLCproject.table_symboles.ConcreteVisitor;
 
 /**
  * Usage : Main fichier.while [--dot | --types]
@@ -117,6 +118,16 @@ public class Main {
             System.out.println(withTypes(ast));
         } else {
             System.out.println(ast.toStringTree());
+        }
+        System.out.println("AST annoté : ");
+        ConcreteVisitor symbol = new ConcreteVisitor(grammar_whileParser.tokenNames);
+        symbol.analyse(ast);
+        if (symbol.getNbErreurs() > 0) {
+            System.err.println("REJETE : " + symbol.getNbErreurs() + " erreur(s) sémantique(s)");
+            System.exit(1);
+        }
+        if (mode.equals("--annote")) {
+            System.out.print(symbol.getAnnotations().afficher(ast));
         }
     }
 }

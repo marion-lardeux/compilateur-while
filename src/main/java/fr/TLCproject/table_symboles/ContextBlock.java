@@ -1,12 +1,13 @@
 package fr.TLCproject.table_symboles;
 
-import java.util.HashMap;
+import java.util.Collection;
+import java.util.LinkedHashMap;
 /*classe ContextBloc
 obj : sauvegarder le contexte d'une portée, un contextbloc doit être supprimé ne peut pas être accédé par ses parents
  */
 public class ContextBlock {
 
-    private HashMap<String, Symbol> table = new HashMap<>();
+    private LinkedHashMap<String, Symbol> table = new LinkedHashMap<>();
     private ContextBlock parent;
     /*ContextBlock(ContextBlock p)
     obj : Constructeur de ContextBlock (autre que le premier Bloc)
@@ -44,4 +45,12 @@ public class ContextBlock {
     return : retourne le ContextBloc parent
      */
     public ContextBlock getParent() { return parent; }
+    /* getSymbols()
+    return : les symboles de ce bloc (sans les parents), dans l'ordre de déclaration
+     */
+    public Collection<Symbol> getSymbols() { return table.values(); }
+
+
+
+   
 }

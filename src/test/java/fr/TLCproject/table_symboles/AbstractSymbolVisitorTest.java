@@ -14,9 +14,10 @@ class AbstractSymbolVisitorTest {
 
     private static class Espion extends ConcreteVisitor {
         final StringBuilder appels = new StringBuilder();
-        @Override public void visitBloc()  { appels.append("visitBloc "); }
-        @Override public void visitCall()  { appels.append("visitCall "); }
-        @Override public void visitFname() { appels.append("visitFname "); }
+        Espion() { super(grammar_whileParser.tokenNames); }
+        @Override public void visitBloc(CommonTree n)  { appels.append("visitBloc "); }
+        @Override public void visitCall(CommonTree n)  { appels.append("visitCall "); }
+        @Override public void visitFname(CommonTree n) { appels.append("visitFname "); }
     }
 
     private static CommonTree trouver(Tree t, int type, String texte) {

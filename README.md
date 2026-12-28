@@ -8,6 +8,9 @@
     java -jar target/compilateur-while-1.0-SNAPSHOT-jar-with-dependencies.jar src/test/resources/while/valid/t_while.while             # format text
     java -jar target/compilateur-while-1.0-SNAPSHOT-jar-with-dependencies.jar src/test/resources/while/valid/t_while.while --types     # type de chaque noeud
     java -jar target/compilateur-while-1.0-SNAPSHOT-jar-with-dependencies.jar src/test/resources/while/valid/t_while.while --dot       # format Graphviz
+
+## Affichage AST annoté
+    java -jar target/compilateur-while-1.0-SNAPSHOT-jar-with-dependencies.jar src/test/resources/while/valid/t_while.while --annote       # format Graphviz
     
 ## Organisation
     pom.xml

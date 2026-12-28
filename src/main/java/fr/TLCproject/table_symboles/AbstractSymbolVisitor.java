@@ -1,99 +1,127 @@
 package fr.TLCproject.table_symboles;
+
 import org.antlr.runtime.tree.CommonTree;
-import fr.TLCproject.parser.grammar_whileParser;
 
 public abstract class AbstractSymbolVisitor {
-    SymbolTable visitedTable;
+    SymbolTable visitedTable = new SymbolTable();
+    private final String[] tokenNames;
+
+    /*AbstractSymbolVisitor(String[] tokenNames)
+    obj : constructeur
+    param 1 : noms des tokens du parser (grammar_whileParser.tokenNames)
+     */
+    protected AbstractSymbolVisitor(String[] tokenNames) {
+        this.tokenNames = tokenNames;
+    }
+
+    /*typeNoeud(CommonTree noeud)
+    obj : donne le nom du type de token du noeud. A utiliser plutot que getText(),
+          car une variable While peut s'appeler CALL, BLOCK, VARS...
+     */
+    protected String typeNoeud(CommonTree noeud) {
+        return tokenNames[noeud.getType()];
+    }
 
     /*analyse(CommonTree noeud)
     obj : Explore un noeud et appelle le traitement associe au type de noeud
     param 1: noeud a etudier
      */
     public void analyse(CommonTree noeud) {
-        switch (noeud.getType()) {
-            case grammar_whileParser.PROGRAM :
-                visitProg();
+        switch (typeNoeud(noeud)) {
+            case "PROGRAM":
+                visitProg(noeud);
                 break;
-            case grammar_whileParser.FUNC :
-                visitFunc();
+            case "FUNC":
+                visitFunc(noeud);
                 break;
-            case grammar_whileParser.PARAMS :
-                visitParams();
+            case "PARAMS":
+                visitParams(noeud);
                 break;
-            case grammar_whileParser.BLOCK :
-                visitBloc();
+            case "BLOCK":
+                visitBloc(noeud);
                 break;
-            case grammar_whileParser.AFFECT :
-                visitAffect();
+            case "AFFECT":
+                visitAffect(noeud);
                 break;
-            case grammar_whileParser.VARS :
-                visitVars();
+            case "VARS":
+                visitVars(noeud);
                 break;
-            case grammar_whileParser.EXPRS :
-                visitExprs();
+            case "EXPRS":
+                visitExprs(noeud);
                 break;
-            case grammar_whileParser.FOR_CMD :
-                visitFor();
+            case "FOR_CMD":
+                visitFor(noeud);
                 break;
-            case grammar_whileParser.CONS_EXPR :
-                visitConsExprs();
+            case "CONS_EXPR":
+                visitConsExprs(noeud);
                 break;
-            case grammar_whileParser.RETURNS :
-                visitReturns();
+            case "RETURNS":
+                visitReturns(noeud);
                 break;
-            case grammar_whileParser.NOP_CMD :
-                visitNop();
+            case "NOP_CMD":
+                visitNop(noeud);
                 break;
-            case grammar_whileParser.IF_CMD :
-                visitIf();
+            case "IF_CMD":
+                visitIf(noeud);
                 break;
-            case grammar_whileParser.WHILE_CMD :
-                visitWhile();
+            case "WHILE_CMD":
+                visitWhile(noeud);
                 break;
-            case grammar_whileParser.FOREACH_CMD :
-                visitForEach();
+            case "FOREACH_CMD":
+                visitForEach(noeud);
                 break;
-            case grammar_whileParser.EQ_EXPR :
-                visitEq();
+            case "EQ_EXPR":
+                visitEq(noeud);
                 break;
-            case grammar_whileParser.LIST_EXPR :
-                visitList();
+            case "LIST_EXPR":
+                visitList(noeud);
                 break;
-            case grammar_whileParser.HD_EXPR :
-                visitHd();
+            case "HD_EXPR":
+                visitHd(noeud);
                 break;
-            case grammar_whileParser.TL_EXPR :
-                visitTl();
+            case "TL_EXPR":
+                visitTl(noeud);
                 break;
-            case grammar_whileParser.CALL :
-                visitCall();
+            case "CALL":
+                visitCall(noeud);
                 break;
-            case grammar_whileParser.FNAME :
-                visitFname();
+            case "FNAME":
+                visitFname(noeud);
+                break;
+            case "VARIABLE":
+                visitVariable(noeud);
                 break;
             default:
+                visitChildren(noeud);
                 break;
         }
     }
 
-    public abstract void visitIf();
-    public abstract void visitFor();
-    public abstract void visitWhile();
-    public abstract void visitProg();
-    public abstract void visitFunc();
-    public abstract void visitParams();
-    public abstract void visitBloc();
-    public abstract void visitAffect();
-    public abstract void visitVars();
-    public abstract void visitExprs();
-    public abstract void visitConsExprs();
-    public abstract void visitReturns();
-    public abstract void visitNop();
-    public abstract void visitForEach();
-    public abstract void visitEq();
-    public abstract void visitList();
-    public abstract void visitHd();
-    public abstract void visitTl();
-    public abstract void visitCall();
-    public abstract void visitFname();
+    protected void visitChildren(CommonTree currentNoeud){
+        for(int i = 0; i < currentNoeud.getChildCount(); i++){
+            analyse((CommonTree) currentNoeud.getChild(i));
+        }
+    }
+
+    public abstract void visitIf(CommonTree noeud);
+    public abstract void visitFor(CommonTree noeud);
+    public abstract void visitWhile(CommonTree noeud);
+    public abstract void visitProg(CommonTree noeud);
+    public abstract void visitFunc(CommonTree noeud);
+    public abstract void visitParams(CommonTree noeud);
+    public abstract void visitBloc(CommonTree noeud);
+    public abstract void visitAffect(CommonTree noeud);
+    public abstract void visitVars(CommonTree noeud);
+    public abstract void visitExprs(CommonTree noeud);
+    public abstract void visitConsExprs(CommonTree noeud);
+    public abstract void visitReturns(CommonTree noeud);
+    public abstract void visitNop(CommonTree noeud);
+    public abstract void visitForEach(CommonTree noeud);
+    public abstract void visitEq(CommonTree noeud);
+    public abstract void visitList(CommonTree noeud);
+    public abstract void visitHd(CommonTree noeud);
+    public abstract void visitTl(CommonTree noeud);
+    public abstract void visitCall(CommonTree noeud);
+    public abstract void visitFname(CommonTree noeud);
+    public abstract void visitVariable(CommonTree noeud);
 }
