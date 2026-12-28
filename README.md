@@ -10,7 +10,7 @@
     java -jar target/compilateur-while-1.0-SNAPSHOT-jar-with-dependencies.jar src/test/resources/while/valid/t_while.while --dot       # format Graphviz
 
 ## Affichage AST annoté
-    java -jar target/compilateur-while-1.0-SNAPSHOT-jar-with-dependencies.jar src/test/resources/while/valid/t_while.while --annote       # format Graphviz
+    java -jar target/compilateur-while-1.0-SNAPSHOT-jar-with-dependencies.jar src/test/resources/while/valid/t_while.while --annote
     
 ## Organisation
     pom.xml
